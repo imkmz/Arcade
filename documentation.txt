@@ -1,0 +1,40 @@
+Guide de création de jeux fonctionnels pour Arcade
+==================================================
+
+Introduction
+------------
+Arcade est un projet modulaire en C++ qui permet de charger dynamiquement des jeux et des interfaces graphiques via des bibliothèques partagées (.so). Ce guide vous explique comment développer un jeu fonctionnel pour notre arcade en respectant les interfaces définies dans le projet.
+
+Utilisation des interfaces
+---------------------------
+1. IGame
+   - Tous les jeux doivent implémenter l'interface [`IGame`](include/IGame.hpp).
+   - Les fonctions essentielles à implémenter sont :
+     • init() : initialiser le jeu.
+     • update(Event event) : mettre à jour le jeu en fonction des événements.
+     • render(IGraphicLib &lib) : dessiner l'état du jeu en utilisant l'interface graphique.
+     • isGameOver(), getScore(), getName(), getHighScores() : pour gérer l'état et le score.
+   - Pour permettre le chargement dynamique, n'oubliez pas de définir une fonction d'exportation C :
+       extern "C" IGame *createGame() { return new VotreJeu(); }
+
+2. IGraphicLib
+   - Pour créer ou adapter une bibliothèque graphique, implémentez l'interface [`IGraphicLib`](include/IGraphicLib.hpp).
+   - Ceci vous permettra de gérer l’affichage, la gestion des entrées et la mise à jour de la fenêtre (clear, display, drawPixel, drawText, etc.).
+   - Comme pour les jeux, la bibliothèque doit exposer une fonction d'exportation :
+       extern "C" IGraphicLib *createGraphicLib() { return new VotreLibGraphique(); }
+
+Exemples de référence
+---------------------
+- Consultez l’implémentation de [Snake](src/lib/games/Snake.cpp) et [Minesweeper](src/lib/games/Minesweeper.cpp) pour voir comment un jeu conforme est réalisé.
+- Pour les librairies graphiques, observez [Sdl2](src/lib/graphics/Sdl2.cpp), [SFML](src/lib/graphics/SFML.cpp) et [Ncurses](src/lib/graphics/Ncurses.cpp).
+
+Conseils pour développer votre jeu
+-------------------------------------
+- Respectez l’architecture du projet : votre jeu devra pouvoir être compilé en tant que bibliothèque partagée (.so) et chargé dynamiquement par le cœur ([ArcadeCore](src/core/ArcadeCore.hpp)).
+- Testez votre jeu en l’intégrant via le menu d’Arcade afin de vous assurer qu’il fonctionne avec les différentes bibliothèques graphiques.
+- Utilisez le Makefile fourni pour faciliter la compilation et la gestion des dépendances.
+- Pour déboguer, vous pouvez comparer votre code avec les exemples existants et vérifier la bonne gestion des événements (voir l’énumération Event dans [IGraphicLib.hpp](include/IGraphicLib.hpp)).
+
+Conclusion
+----------
+En suivant ce guide et en vous référant aux implémentations existantes dans le projet, vous serez en mesure de créer des jeux fonctionnels et compatibles avec notre système Arcade. N’hésitez pas à consulter également les commentaires dans le code source pour plus de détails sur l’implémentation.
