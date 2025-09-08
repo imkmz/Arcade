@@ -78,3 +78,7 @@ Pour lancer Arcade, spécifiez la librairie graphique souhaitée. Par exemple, p
 ## Documentation pour développeurs
 
 Pour plus de détails sur la création de jeux fonctionnels avec Arcade, consultez le fichier [documentation.txt](documentation.txt).
+
+## Remerciements
+
+Développé avec amour en compagnie de Thibaud (GUI), Arthur (GUI), Aurélien (Network), Alexandre (Network), Pierre-Louis (IA), et moi même (IA).
